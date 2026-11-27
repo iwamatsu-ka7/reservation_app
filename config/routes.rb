@@ -1,5 +1,14 @@
 Rails.application.routes.draw do
-  devise_for :users
+  get "users/account"
+  devise_for :users, controllers: {
+  registrations: 'users/registrations'
+}
+
+  get "users/account", to: "users#account"
+  get "users/profile", to: "users#profile"
+  get "users/profile/edit", to: "users#edit_profile", as: :edit_users_profile
+  patch "users/profile", to: "users#update_profile"
+
   root "homes#top"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
