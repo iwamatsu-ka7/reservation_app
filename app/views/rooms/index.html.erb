@@ -1,0 +1,36 @@
+<h2>登録済み施設一覧</h2>
+
+<%= link_to "施設を新規登録する", new_room_path %>
+
+<% if @rooms.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>画像</th>
+        <th>施設名</th>
+        <th>紹介文</th>
+        <th>宿泊料金</th>
+        <th>作成日</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @rooms.each do |room| %>
+        <tr>
+          <td>
+            <% if room.image.attached? %>
+              <%= image_tag room.image, size: "100x70" %>
+            <% else %>
+              <%= image_tag "default_room.png", size: "100x70" %>
+            <% end %>
+          </td>
+          <td><%= link_to room.name, room_path(room) %></td>
+          <td><%= room.description %></td>
+          <td><%= room.price %>円</td>
+          <td><%= l(room.created_at.to_date) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>登録されている施設はありません。</p>
+<% end %>

@@ -5,3 +5,25 @@
   <%= link_to "新規登録", new_user_registration_path %>
   <%= link_to "ログイン", new_user_session_path %>
 <% end %>
+
+<hr>
+<h3>エリアから探す</h3>
+<ul>
+  <li><%= link_to "東京", search_rooms_path(area: "東京") %></li>
+  <li><%= link_to "大阪", search_rooms_path(area: "大阪") %></li>
+  <li><%= link_to "京都", search_rooms_path(area: "京都") %></li>
+  <li><%= link_to "札幌", search_rooms_path(area: "札幌") %></li>
+</ul>
+
+<h3>条件を指定して検索</h3>
+<%= form_with url: search_rooms_path, method: :get, local: true do |f| %>
+  <div>
+    <%= f.label :area, "エリア" %>
+    <%= f.text_field :area, placeholder: "東京・大阪・京都・札幌など" %>
+  </div>
+  <div>
+    <%= f.label :keyword, "キーワード" %>
+    <%= f.text_field :keyword, placeholder: "施設名・詳細" %>
+  </div>
+  <%= f.submit "検索" %>
+<% end %>

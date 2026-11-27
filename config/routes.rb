@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  root "homes#top"
   get "users/account"
   devise_for :users, controllers: {
   registrations: 'users/registrations'
@@ -9,7 +10,12 @@ Rails.application.routes.draw do
   get "users/profile/edit", to: "users#edit_profile", as: :edit_users_profile
   patch "users/profile", to: "users#update_profile"
 
-  root "homes#top"
+    resources :rooms, only: [:index, :new, :create, :show] do
+    collection do
+      get :search
+    end
+  end
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
