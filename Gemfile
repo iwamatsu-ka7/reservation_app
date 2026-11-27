@@ -59,3 +59,5 @@ end
 gem "json", "< 3.0"
 
 gem 'rails-i18n'
+
+gem "devise"
