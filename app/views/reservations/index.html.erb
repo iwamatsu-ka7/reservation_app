@@ -1,0 +1,34 @@
+<h2>予約済み一覧</h2>
+
+<% if @reservations.any? %>
+  <table border="1" cellpadding="8" style="border-collapse: collapse;">
+    <thead>
+      <tr>
+        <th>部屋名</th>
+        <th>チェックイン</th>
+        <th>チェックアウト</th>
+        <th>宿泊人数</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @reservations.each do |reservation| %>
+        <tr>
+          <td><%= link_to reservation.room.name, room_path(reservation.room) %></td>
+          <td><%= reservation.checkin_at %></td>
+          <td><%= reservation.checkout_at %></td>
+          <td><%= reservation.guest_count %>名</td>
+          <td>
+            <%= link_to "キャンセル", room_reservation_path(reservation.room, reservation),
+                data: { turbo_method: :delete, turbo_confirm: "本当に予約をキャンセルしますか？" } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>現在、予約はありません。</p>
+<% end %>
+
+<br>
+<%= link_to "部屋一覧へ戻る", rooms_path %>
