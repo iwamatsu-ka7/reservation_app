@@ -12,6 +12,20 @@ class Reservation < ApplicationRecord
   validate :guest_count_at_least_one
   validate :no_overlapping_reservations
 
+  # 宿泊日数を計算するメソッド
+  def stay_days
+    return 0 if checkin_at.blank? || checkout_at.blank?
+
+    (checkout_at - checkin_at).to_i
+  end
+
+  # 合計金額を計算するメソッド（日数 × 1泊料金 × 人数）
+  def total_price
+    return 0 if room.blank? || guest_count.blank?
+
+    stay_days * room.price * guest_count
+  end
+
   private
 
   # 1. チェックイン >= 本日

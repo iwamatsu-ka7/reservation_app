@@ -7,7 +7,10 @@
         <th>部屋名</th>
         <th>チェックイン</th>
         <th>チェックアウト</th>
+        <th>宿泊日数</th>
         <th>宿泊人数</th>
+        <th>合計金額</th>
+        <th>予約確定日時</th>
         <th>操作</th>
       </tr>
     </thead>
@@ -15,9 +18,12 @@
       <% @reservations.each do |reservation| %>
         <tr>
           <td><%= link_to reservation.room.name, room_path(reservation.room) %></td>
-          <td><%= reservation.checkin_at %></td>
-          <td><%= reservation.checkout_at %></td>
+          <td><%= reservation.checkin_at.strftime("%Y/%m/%d") %></td>
+          <td><%= reservation.checkout_at.strftime("%Y/%m/%d") %></td>
+          <td><%= reservation.stay_days %>泊</td>
           <td><%= reservation.guest_count %>名</td>
+          <td><%= reservation.total_price.to_fs(:delimited) %>円</td>
+          <td><%= reservation.created_at.strftime("%Y/%m/%d %H:%M") %></td>
           <td>
             <%= link_to "キャンセル", room_reservation_path(reservation.room, reservation),
                 data: { turbo_method: :delete, turbo_confirm: "本当に予約をキャンセルしますか？" } %>
