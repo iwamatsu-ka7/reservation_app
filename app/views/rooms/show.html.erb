@@ -1,16 +1,101 @@
-<h2>施設詳細</h2>
-
-<div>
-  <% if @room.image.attached? %>
-    <%= image_tag @room.image, size: "300x200" %>
-  <% else %>
-    <%= image_tag "default_room.png", size: "300x200" %>
+<!-- 上部の検索バー -->
+<div class="sub-search-bar">
+  <%= form_with url: search_rooms_path, method: :get, local: true, class: "sub-search-form" do |f| %>
+    <%= f.text_field :area, value: params[:area], placeholder: "📍 エリア名を入力", class: "sub-search-input" %>
+    <%= f.text_field :keyword, value: params[:keyword], placeholder: "🔍 キーワード名を入力", class: "sub-search-input" %>
+    <%= f.submit "検索", class: "sub-search-btn" %>
   <% end %>
 </div>
 
-<h3><%= @room.name %></h3>
-<p>紹介文：<%= @room.description %></p>
-<p>宿泊料金：<%= @room.price %>円 / 泊</p>
-<p>住所：<%= @room.address %></p>
+<div class="room-show-container">
+  <!-- 上部の「戻る」「編集」リンク -->
+  <div class="room-show-top-nav">
+    <%= link_to rooms_path, class: "room-nav-link" do %>
+      ← 戻る
+    <% end %>
 
-<%= link_to "戻る", :back %>
+    <% if user_signed_in? && @room.user == current_user %>
+      <%= link_to edit_room_path(@room), class: "room-nav-link" do %>
+        ✎ 編集
+      <% end %>
+    <% end %>
+  </div>
+
+  <!-- メインコンテンツ（左：施設画像 / 右：施設情報＆予約ボックス） -->
+  <div class="room-show-main">
+    <div class="room-show-image-wrap">
+      <% if @room.respond_to?(:image) && @room.image.attached? %>
+        <%= image_tag @room.image, class: "room-show-image" %>
+      <% else %>
+        <%= image_tag "default_room.png", class: "room-show-image" %>
+      <% end %>
+    </div>
+
+    <div class="room-show-card">
+      <div class="room-show-header">
+        <div>
+          <h2 class="room-show-name"><%= @room.name %></h2>
+          <p class="room-show-address"><%= @room.address %></p>
+          <p class="room-show-stars">★★★★★</p>
+        </div>
+        <div class="room-show-price">¥<%= @room.price.to_fs(:delimited) %>~</div>
+      </div>
+
+      <p class="room-show-description"><%= @room.description %></p>
+
+      <!-- 予約フォーム（送信すると3枚目の確認画面へ移動） -->
+      <div class="room-booking-box">
+        <%= form_with model: [@room, @reservation], url: confirm_room_reservations_path(@room), method: :post, local: true, data: { turbo: false } do |f| %>
+          <div class="room-booking-inputs">
+            <div class="booking-field">
+              <%= f.label :checkin_at, "チェックイン", class: "booking-label" %>
+              <div class="booking-date-wrap">
+                <%= f.text_field :checkin_at, placeholder: "---- / -- / --", class: "booking-input booking-date-picker", readonly: true %>
+                <span class="booking-calendar-icon">📅</span>
+              </div>
+            </div>
+            <div class="booking-field">
+              <%= f.label :checkout_at, "チェックアウト", class: "booking-label" %>
+              <div class="booking-date-wrap">
+                <%= f.text_field :checkout_at, placeholder: "---- / -- / --", class: "booking-input booking-date-picker", readonly: true %>
+                <span class="booking-calendar-icon">📅</span>
+              </div>
+            </div>
+            <div class="booking-field">
+              <%= f.label :guest_count, "人数", class: "booking-label" %>
+              <div class="booking-guest-wrap">
+                <%= f.number_field :guest_count, min: 1, placeholder: "0", class: "booking-input booking-guest-input" %>
+                <span class="booking-guest-unit">人</span>
+              </div>
+            </div>
+          </div>
+
+
+          <% if user_signed_in? %>
+            <%= f.submit "予約する", class: "booking-submit-btn" %>
+          <% else %>
+            <%= link_to "ログインして予約する", new_user_session_path, class: "booking-submit-btn booking-login-btn" %>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function initFlatpickr() {
+    if (typeof flatpickr !== "undefined") {
+      flatpickr(".booking-date-picker", {
+        dateFormat: "Y-m-d",
+        altInput: true,
+        altFormat: "Y / m / d",
+        minDate: "today"
+      });
+    }
+  }
+
+  document.addEventListener("turbo:load", initFlatpickr);
+  document.addEventListener("DOMContentLoaded", initFlatpickr);
+  initFlatpickr();
+</script>
+

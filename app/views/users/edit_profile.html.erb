@@ -1,34 +1,49 @@
-<h2>プロフィール編集</h2>
+<div class="settings-container">
+  <h2 class="settings-page-title">設定</h2>
 
-<% if @user.errors.any? %>
-  <div id="error_explanation">
-    <ul>
-      <% @user.errors.full_messages.each do |message| %>
-        <li><%= message %></li>
+  <div class="settings-body">
+    <%= render "shared/settings_sidebar" %>
+
+    <div class="settings-main">
+      <div class="settings-header">
+        <h3 class="settings-section-title">プロフィール</h3>
+      </div>
+
+      <%= form_with model: current_user, url: users_profile_path, method: :patch, local: true do |f| %>
+        <div class="settings-row">
+          <div class="settings-label">アイコン画像</div>
+          <div class="settings-value settings-avatar-edit">
+            <% if current_user.respond_to?(:avatar) && current_user.avatar.attached? %>
+              <%= image_tag current_user.avatar, class: "profile-avatar-large" %>
+            <% else %>
+              <div class="profile-avatar-placeholder-large">★</div>
+            <% end %>
+            <label class="file-upload-btn">
+              画像アップロード
+              <%= f.file_field :avatar, style: "display: none;" %>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-label">名前</div>
+          <div class="settings-value">
+            <%= f.text_field :name, class: "settings-input" %>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-label">自己紹介</div>
+          <div class="settings-value">
+            <%= f.text_area :introduction, placeholder: "自己紹介を入力", rows: 5, class: "settings-textarea" %>
+          </div>
+        </div>
+
+        <div class="settings-actions">
+          <%= link_to "キャンセル", users_profile_path, class: "settings-cancel-btn" %>
+          <%= f.submit "保存", class: "settings-save-btn" %>
+        </div>
       <% end %>
-    </ul>
+    </div>
   </div>
-<% end %>
-
-<%= form_with model: @user, url: users_profile_path, method: :patch do |f| %>
-  <div>
-    <%= f.label :avatar, "アイコン画像" %><br>
-    <%= f.file_field :avatar %>
-  </div>
-
-  <div>
-    <%= f.label :name, "名前" %><br>
-    <%= f.text_field :name %>
-  </div>
-
-  <div>
-    <%= f.label :introduction, "自己紹介" %><br>
-    <%= f.text_area :introduction %>
-  </div>
-
-  <div>
-    <%= f.submit "保存" %>
-  </div>
-<% end %>
-
-<%= link_to "戻る", users_profile_path %>
+</div>

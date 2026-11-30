@@ -1,29 +1,31 @@
-<% if user_signed_in? %>
-  <p>現在ログイン中です（<%= current_user.name %> さん）</p>
-  <%= link_to "ログアウト", destroy_user_session_path, data: { turbo_method: :delete } %>
-<% else %>
-  <%= link_to "新規登録", new_user_registration_path %>
-  <%= link_to "ログイン", new_user_session_path %>
-<% end %>
-
-<hr>
-<h3>エリアから探す</h3>
-<ul>
-  <li><%= link_to "東京", search_rooms_path(area: "東京") %></li>
-  <li><%= link_to "大阪", search_rooms_path(area: "大阪") %></li>
-  <li><%= link_to "京都", search_rooms_path(area: "京都") %></li>
-  <li><%= link_to "札幌", search_rooms_path(area: "札幌") %></li>
-</ul>
-
-<h3>条件を指定して検索</h3>
-<%= form_with url: search_rooms_path, method: :get, local: true do |f| %>
-  <div>
-    <%= f.label :area, "エリア" %>
-    <%= f.text_field :area, placeholder: "東京・大阪・京都・札幌など" %>
+<!-- メインビジュアル（背景画像＋検索ボックス） -->
+<div class="hero-section" style="background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)), url('<%= asset_path("hero.jpg") %>');">
+  <div class="hero-content">
+    <h1 class="hero-title">Potepan Shareで<br>まだ体験したことのない<br>旅をしよう</h1>
+    <div class="hero-search-box">
+      <%= form_with url: search_rooms_path, method: :get, local: true, class: "hero-search-form" do |f| %>
+        <%= f.text_field :area, placeholder: "エリア名を入力", class: "hero-search-input" %>
+        <%= f.submit "検索", class: "hero-search-btn" %>
+      <% end %>
+    </div>
   </div>
-  <div>
-    <%= f.label :keyword, "キーワード" %>
-    <%= f.text_field :keyword, placeholder: "施設名・詳細" %>
+</div>
+
+<!-- おすすめのエリア（東京・大阪・京都・札幌などのリンク） -->
+<section class="area-section">
+  <div class="area-container">
+    <h2 class="area-heading">おすすめのエリア</h2>
+    <div class="area-heading-line"></div>
+    <div class="area-cards">
+      <% %w[東京 大阪 京都 札幌].zip(%w[Tokyo Osaka Kyoto Sapporo], %w[tokyo.jpg osaka.jpg kyoto.jpg sapporo.jpg]).each do |ja, en, img| %>
+        <%= link_to search_rooms_path(area: ja), class: "area-card" do %>
+          <%= image_tag img, alt: ja, class: "area-card-img" %>
+          <div class="area-card-overlay">
+            <p class="area-name-ja"><%= ja %></p>
+            <p class="area-name-en">📍 <%= en %></p>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
   </div>
-  <%= f.submit "検索" %>
-<% end %>
+</section>

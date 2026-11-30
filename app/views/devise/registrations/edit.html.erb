@@ -1,42 +1,56 @@
-<h2>Edit <%= resource_name.to_s.humanize %></h2>
+<div class="settings-container">
+  <h2 class="settings-page-title">設定</h2>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
+  <div class="settings-body">
+    <%= render "shared/settings_sidebar" %>
 
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
+    <div class="settings-main">
+      <div class="settings-header">
+        <h3 class="settings-section-title">アカウント</h3>
+      </div>
+
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <div class="settings-row">
+          <div class="settings-label">メールアドレス</div>
+          <div class="settings-value">
+            <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "settings-input" %>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-label">
+            変更後パスワード<br>
+            <span class="settings-sub-label">※変更する場合のみ</span>
+          </div>
+          <div class="settings-value">
+            <%= f.password_field :password, autocomplete: "new-password", placeholder: "変更後パスワードを入力", class: "settings-input settings-input-blue" %>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-label">
+            確認用パスワード<br>
+            <span class="settings-sub-label">※変更する場合のみ</span>
+          </div>
+          <div class="settings-value">
+            <%= f.password_field :password_confirmation, autocomplete: "new-password", placeholder: "変更後パスワードを入力", class: "settings-input" %>
+          </div>
+        </div>
+
+        <div class="settings-row">
+          <div class="settings-label">現在のパスワード</div>
+          <div class="settings-value">
+            <%= f.password_field :current_password, autocomplete: "current-password", placeholder: "現在のパスワードを入力", class: "settings-input" %>
+          </div>
+        </div>
+
+        <div class="settings-actions">
+          <%= link_to "キャンセル", users_account_path, class: "settings-cancel-btn" %>
+          <%= f.submit "保存", class: "settings-save-btn" %>
+        </div>
+      <% end %>
+    </div>
   </div>
-
-  <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-    <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
-  <% end %>
-
-  <div class="field">
-    <p><%= f.label :password %> <i>(leave blank if you don't want to change it)</i></p>
-    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
-    <% if @minimum_password_length %>
-      <p><em><%= @minimum_password_length %> characters minimum</em></p>
-    <% end %>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :password_confirmation %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :current_password %> <i>(we need your current password to confirm your changes)</i></p>
-    <p><%= f.password_field :current_password, autocomplete: "current-password" %></p>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Update" %>
-  </div>
-<% end %>
-
-<h3>Cancel my account</h3>
-
-<div>Unhappy? <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete %></div>
-
-<%= link_to "Back", :back %>
+</div>

@@ -10,11 +10,11 @@ Rails.application.routes.draw do
   get "users/profile/edit", to: "users#edit_profile", as: :edit_users_profile
   patch "users/profile", to: "users#update_profile"
 
-  resources :rooms, only: [:index, :new, :create, :show] do
+    resources :rooms, only: [:index, :new, :create, :show, :edit, :update, :destroy] do
     collection do
       get :search
     end
-    resources :reservations, only: [:new, :create, :show, :destroy] do
+    resources :reservations, only: [:new, :create, :edit, :update, :show, :destroy] do
       collection do
         post :confirm
       end

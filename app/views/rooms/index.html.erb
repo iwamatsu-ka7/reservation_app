@@ -1,36 +1,63 @@
-<h2>登録済み施設一覧</h2>
+<div class="list-container">
+  <h2 class="list-page-title">登録済み一覧</h2>
 
-<%= link_to "施設を新規登録する", new_room_path %>
-
-<% if @rooms.any? %>
-  <table>
-    <thead>
-      <tr>
-        <th>画像</th>
-        <th>施設名</th>
-        <th>紹介文</th>
-        <th>宿泊料金</th>
-        <th>作成日</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @rooms.each do |room| %>
+  <% if @rooms.any? %>
+    <table class="list-table">
+      <thead>
         <tr>
-          <td>
-            <% if room.image.attached? %>
-              <%= image_tag room.image, size: "100x70" %>
-            <% else %>
-              <%= image_tag "default_room.png", size: "100x70" %>
-            <% end %>
-          </td>
-          <td><%= link_to room.name, room_path(room) %></td>
-          <td><%= room.description %></td>
-          <td><%= room.price %>円</td>
-          <td><%= l(room.created_at.to_date) %></td>
+          <th>画像</th>
+          <th>施設名</th>
+          <th>紹介文</th>
+          <th>料金</th>
+          <th>作成日</th>
+          <th></th>
         </tr>
-      <% end %>
-    </tbody>
-  </table>
-<% else %>
-  <p>登録されている施設はありません。</p>
-<% end %>
+      </thead>
+      <tbody>
+        <% @rooms.each do |room| %>
+          <tr>
+            <td class="list-img-cell">
+              <%= link_to room_path(room) do %>
+                <% if room.respond_to?(:image) && room.image.attached? %>
+                  <%= image_tag room.image, class: "list-thumb" %>
+                <% else %>
+                  <%= image_tag "default_room.png", class: "list-thumb" %>
+                <% end %>
+              <% end %>
+            </td>
+            <td>
+              <%= link_to room.name, room_path(room), class: "list-room-link" %>
+            </td>
+            <td class="list-desc-cell"><%= room.description %></td>
+            <td>¥<%= room.price.to_fs(:delimited) %>~</td>
+            <td><%= room.created_at.strftime("%Y/%m/%d") %></td>
+            <td class="list-action-cell">
+              <details class="row-dropdown">
+                <summary class="row-dropdown-toggle">⋮</summary>
+                <ul class="row-dropdown-menu">
+                  <li>
+                    <%= link_to "編集", edit_room_path(room) %>
+                  </li>
+                  <li>
+                    <button type="button" class="row-delete-link row-delete-btn"
+                      data-type="room"
+                      data-url="<%= room_path(room) %>"
+                      data-name="<%= room.name %>"
+                      data-price="¥<%= room.price.to_fs(:delimited) %>~"
+                      data-image="<%= room.respond_to?(:image) && room.image.attached? ? url_for(room.image) : asset_path('default_room.png') %>"
+                      onclick="openDeleteModal(this)">
+                      施設を削除
+                    </button>
+                  </li>
+
+                </ul>
+              </details>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p class="list-empty-text">登録済みの施設はありません。</p>
+  <% end %>
+</div>

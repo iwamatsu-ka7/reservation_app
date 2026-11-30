@@ -1,34 +1,37 @@
-<h2>Sign up</h2>
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <h2 class="auth-title">新規登録</h2>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "auth-form" }) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
 
-  <div class="field">
-  <%= f.label :name, "名前" %><br />
-  <%= f.text_field :name, autofocus: true %>
-  </div>
+      <div class="auth-field">
+        <label class="auth-label" for="user_name">ユーザー名<span class="required-mark">*</span></label>
+        <%= f.text_field :name, autofocus: true, placeholder: "ユーザー名を入力", class: "auth-input auth-input-white" %>
+      </div>
 
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autocomplete: "email" %></p>
-  </div>
+      <div class="auth-field">
+        <label class="auth-label" for="user_email">メールアドレス<span class="required-mark">*</span></label>
+        <%= f.email_field :email, autocomplete: "email", placeholder: "メールアドレスを入力", class: "auth-input auth-input-white" %>
+      </div>
 
-  <div class="field">
-    <p><%= f.label :password %></p>
-    <% if @minimum_password_length %>
-      <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
+      <div class="auth-field">
+        <label class="auth-label" for="user_password">パスワード<span class="required-mark">*</span></label>
+        <%= f.password_field :password, autocomplete: "new-password", placeholder: "パスワードを入力", class: "auth-input auth-input-white" %>
+      </div>
+
+      <div class="auth-field">
+        <label class="auth-label" for="user_password_confirmation">確認用パスワード<span class="required-mark">*</span></label>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", placeholder: "確認用パスワードを入力", class: "auth-input auth-input-white" %>
+      </div>
+
+      <div class="auth-actions">
+        <%= f.submit "新しいアカウントを作成", class: "auth-submit-btn" %>
+      </div>
     <% end %>
-    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
-  </div>
 
-  <div class="field">
-    <p><%= f.label :password_confirmation %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
+    <div class="auth-sub-actions">
+      <%= link_to "アカウントをお持ちの方はログイン", new_session_path(resource_name), class: "auth-outline-btn" %>
+    </div>
   </div>
-
-  <div class="actions">
-    <%= f.submit "Sign up" %>
-  </div>
-<% end %>
-
-<%= render "devise/shared/links" %>
+</div>

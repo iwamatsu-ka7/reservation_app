@@ -1,40 +1,70 @@
-<h2>予約済み一覧</h2>
+<div class="list-container">
+  <h2 class="list-page-title">予約済み一覧</h2>
 
-<% if @reservations.any? %>
-  <table border="1" cellpadding="8" style="border-collapse: collapse;">
-    <thead>
-      <tr>
-        <th>部屋名</th>
-        <th>チェックイン</th>
-        <th>チェックアウト</th>
-        <th>宿泊日数</th>
-        <th>宿泊人数</th>
-        <th>合計金額</th>
-        <th>予約確定日時</th>
-        <th>操作</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @reservations.each do |reservation| %>
+  <% if @reservations.any? %>
+    <table class="list-table">
+      <thead>
         <tr>
-          <td><%= link_to reservation.room.name, room_path(reservation.room) %></td>
-          <td><%= reservation.checkin_at.strftime("%Y/%m/%d") %></td>
-          <td><%= reservation.checkout_at.strftime("%Y/%m/%d") %></td>
-          <td><%= reservation.stay_days %>泊</td>
-          <td><%= reservation.guest_count %>名</td>
-          <td><%= reservation.total_price.to_fs(:delimited) %>円</td>
-          <td><%= reservation.created_at.strftime("%Y/%m/%d %H:%M") %></td>
-          <td>
-            <%= link_to "キャンセル", room_reservation_path(reservation.room, reservation),
-                data: { turbo_method: :delete, turbo_confirm: "本当に予約をキャンセルしますか？" } %>
-          </td>
+          <th>画像</th>
+          <th>施設名</th>
+          <th>紹介文</th>
+          <th>合計料金</th>
+          <th>チェックイン</th>
+          <th>チェックアウト</th>
+          <th>予約確定日時</th>
+          <th></th>
         </tr>
-      <% end %>
-    </tbody>
-  </table>
-<% else %>
-  <p>現在、予約はありません。</p>
-<% end %>
+      </thead>
+      <tbody>
+        <% @reservations.each do |reservation| %>
+          <tr>
+            <td class="list-img-cell">
+              <%= link_to room_path(reservation.room) do %>
+                <% if reservation.room.respond_to?(:image) && reservation.room.image.attached? %>
+                  <%= image_tag reservation.room.image, class: "list-thumb" %>
+                <% else %>
+                  <%= image_tag "default_room.png", class: "list-thumb" %>
+                <% end %>
+              <% end %>
+            </td>
+            <td>
+              <%= link_to reservation.room.name, room_path(reservation.room), class: "list-room-link" %>
+            </td>
+            <td class="list-desc-cell"><%= reservation.room.description %></td>
+            <td>¥<%= reservation.total_price.to_fs(:delimited) %></td>
+            <td><%= reservation.checkin_at.strftime("%Y/%m/%d") %></td>
+            <td><%= reservation.checkout_at.strftime("%Y/%m/%d") %></td>
+            <td><%= reservation.created_at.strftime("%Y/%m/%d %H:%M") %></td>
+            <td class="list-action-cell">
+              <details class="row-dropdown">
+                <summary class="row-dropdown-toggle">⋮</summary>
+                <ul class="row-dropdown-menu">
+                  <li>
+                    <%= link_to "再予約", edit_room_reservation_path(reservation.room, reservation) %>
+                  </li>
+                  <li>
+                    <button type="button" class="row-delete-link row-delete-btn"
+                      data-type="reservation"
+                      data-url="<%= room_reservation_path(reservation.room, reservation) %>"
+                      data-name="<%= reservation.room.name %>"
+                      data-price="合計料金：¥<%= reservation.total_price.to_fs(:delimited) %>"
+                      data-image="<%= reservation.room.respond_to?(:image) && reservation.room.image.attached? ? url_for(reservation.room.image) : asset_path('default_room.png') %>"
+                      data-checkin="<%= reservation.checkin_at.strftime('%Y/%m/%d') %>"
+                      data-checkout="<%= reservation.checkout_at.strftime('%Y/%m/%d') %>"
+                      data-guests="<%= reservation.guest_count %>"
+                      onclick="openDeleteModal(this)">
+                      予約を削除
+                    </button>
+                  </li>
 
-<br>
-<%= link_to "部屋一覧へ戻る", rooms_path %>
+                </ul>
+              </details>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p class="list-empty-text">現在、予約はありません。</p>
+  <% end %>
+</div>

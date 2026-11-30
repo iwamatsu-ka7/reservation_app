@@ -15,9 +15,25 @@
     <link rel="apple-touch-icon" href="/icon.png">
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+    <!-- Flatpickr（カレンダーUI）の読み込み -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
   </head>
 
-  <body>
-    <%= yield %>
+
+  <body class="layout-body">
+    <%= render "shared/header" %>
+    <%= render "shared/flash" %>
+
+    <main class="layout-main">
+      <%= yield %>
+    </main>
+
+    <% unless controller_name == "sessions" || (controller_name == "registrations" && %w[new create].include?(action_name)) %>
+      <%= render "shared/footer" %>
+    <% end %>
+
+    <%= render "shared/delete_modal" %>
   </body>
+
 </html>
