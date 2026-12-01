@@ -21,24 +21,17 @@
   <p class="rebook-room-description"><%= @room.description %></p>
 
   <%= form_with model: [@room, @reservation], url: room_reservation_path(@room, @reservation), method: :patch, local: true, class: "rebook-form" do |f| %>
-    <% if @reservation.errors.any? %>
-      <div class="room-error-box">
-        <ul>
-          <% @reservation.errors.full_messages.each do |message| %>
-            <li><%= message %></li>
-          <% end %>
-        </ul>
-      </div>
-    <% end %>
 
     <div class="rebook-field">
       <label class="rebook-label">チェックイン<span class="required-mark">*</span></label>
       <%= f.text_field :checkin_at, value: @reservation.checkin_at&.strftime("%Y-%m-%d"), class: "rebook-input booking-date-picker", readonly: true %>
+    <%= field_error(@reservation, :checkin_at) %>
     </div>
 
     <div class="rebook-field">
       <label class="rebook-label">チェックアウト<span class="required-mark">*</span></label>
       <%= f.text_field :checkout_at, value: @reservation.checkout_at&.strftime("%Y-%m-%d"), class: "rebook-input booking-date-picker", readonly: true %>
+    <%= field_error(@reservation, :checkout_at) %>
     </div>
 
     <div class="rebook-field">
@@ -47,6 +40,7 @@
         <%= f.number_field :guest_count, min: 1, class: "rebook-input booking-guest-input" %>
         <span class="booking-guest-unit">人</span>
       </div>
+      <%= field_error(@reservation, :guest_count) %>
     </div>
 
     <div class="rebook-actions">

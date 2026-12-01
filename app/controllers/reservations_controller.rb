@@ -16,7 +16,6 @@ class ReservationsController < ApplicationController
     @reservation.user = current_user
 
     if @reservation.invalid?
-      flash.now[:alert] = @reservation.errors.full_messages.join("、")
       render "rooms/show", status: :unprocessable_entity
     end
   end

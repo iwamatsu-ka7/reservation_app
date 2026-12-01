@@ -10,7 +10,7 @@
 <div class="room-show-container">
   <!-- 上部の「戻る」「編集」リンク -->
   <div class="room-show-top-nav">
-    <%= link_to rooms_path, class: "room-nav-link" do %>
+    <%= link_to (request.referer.presence || search_rooms_path), class: "room-nav-link" do %>
       ← 戻る
     <% end %>
 
@@ -53,6 +53,7 @@
                 <%= f.text_field :checkin_at, placeholder: "---- / -- / --", class: "booking-input booking-date-picker", readonly: true %>
                 <span class="booking-calendar-icon">📅</span>
               </div>
+              <%= field_error(@reservation, :checkin_at) %>
             </div>
             <div class="booking-field">
               <%= f.label :checkout_at, "チェックアウト", class: "booking-label" %>
@@ -60,6 +61,7 @@
                 <%= f.text_field :checkout_at, placeholder: "---- / -- / --", class: "booking-input booking-date-picker", readonly: true %>
                 <span class="booking-calendar-icon">📅</span>
               </div>
+              <%= field_error(@reservation, :checkout_at) %>
             </div>
             <div class="booking-field">
               <%= f.label :guest_count, "人数", class: "booking-label" %>
@@ -67,6 +69,7 @@
                 <%= f.number_field :guest_count, min: 1, placeholder: "0", class: "booking-input booking-guest-input" %>
                 <span class="booking-guest-unit">人</span>
               </div>
+              <%= field_error(@reservation, :guest_count) %>
             </div>
           </div>
 
