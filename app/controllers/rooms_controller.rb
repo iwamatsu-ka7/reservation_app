@@ -1,5 +1,5 @@
 class RoomsController < ApplicationController
-  before_action :authenticate_user!, only: [:new, :create, :index, :edit, :update, :destroy]
+  before_action :authenticate_user!, only: [ :new, :create, :index, :edit, :update, :destroy ]
 
   def index
     # 必須要件：施設一覧は自分が作成した施設のみ

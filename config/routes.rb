@@ -2,7 +2,7 @@ Rails.application.routes.draw do
   root "homes#top"
   get "users/account"
   devise_for :users, controllers: {
-    registrations: 'users/registrations'
+    registrations: "users/registrations"
   }
 
   get "users/account", to: "users#account"
@@ -10,17 +10,17 @@ Rails.application.routes.draw do
   get "users/profile/edit", to: "users#edit_profile", as: :edit_users_profile
   patch "users/profile", to: "users#update_profile"
 
-    resources :rooms, only: [:index, :new, :create, :show, :edit, :update, :destroy] do
+    resources :rooms, only: [ :index, :new, :create, :show, :edit, :update, :destroy ] do
     collection do
       get :search
     end
-    resources :reservations, only: [:new, :create, :edit, :update, :show, :destroy] do
+    resources :reservations, only: [ :new, :create, :edit, :update, :show, :destroy ] do
       collection do
         post :confirm
       end
     end
   end
-  resources :reservations, only: [:index]
+  resources :reservations, only: [ :index ]
 
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

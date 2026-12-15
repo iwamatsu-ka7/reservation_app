@@ -1,7 +1,7 @@
 class ReservationsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_room, only: [:new, :confirm, :create, :edit, :update]
-  before_action :set_reservation, only: [:edit, :update, :destroy]
+  before_action :set_room, only: [ :new, :confirm, :create, :edit, :update ]
+  before_action :set_reservation, only: [ :edit, :update, :destroy ]
 
   def index
     @reservations = current_user.reservations.includes(:room).order(created_at: :desc)
