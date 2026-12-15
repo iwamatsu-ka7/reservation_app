@@ -1,0 +1,35 @@
+<div class="settings-container">
+  <h2 class="settings-page-title">設定</h2>
+
+  <div class="settings-body">
+    <%= render "shared/settings_sidebar" %>
+
+    <div class="settings-main">
+      <div class="settings-header">
+        <h3 class="settings-section-title">プロフィール</h3>
+        <%= link_to "✎ 編集", edit_users_profile_path, class: "settings-edit-link" %>
+      </div>
+
+      <div class="settings-row">
+        <div class="settings-label">アイコン画像</div>
+        <div class="settings-value">
+          <% if current_user.respond_to?(:avatar) && current_user.avatar.attached? %>
+            <%= image_tag current_user.avatar, class: "profile-avatar-large" %>
+          <% else %>
+            <div class="profile-avatar-placeholder-large">★</div>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="settings-row">
+        <div class="settings-label">名前</div>
+        <div class="settings-value"><%= current_user.name %></div>
+      </div>
+
+      <div class="settings-row">
+        <div class="settings-label">自己紹介</div>
+        <div class="settings-value"><%= simple_format(h(current_user.try(:introduction))) %></div>
+      </div>
+    </div>
+  </div>
+</div>

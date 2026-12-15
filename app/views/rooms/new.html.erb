@@ -1,0 +1,53 @@
+<div class="room-form-container">
+  <h2 class="room-form-title">新規登録</h2>
+
+  <%= form_with model: @room, local: true, class: "room-form" do |f| %>
+
+    <div class="room-form-row">
+      <label class="room-form-label" for="room_name">施設名<span class="required-mark">*</span></label>
+      <div class="room-form-field">
+        <%= f.text_field :name, placeholder: "ルーム名を入力", class: "room-form-input" %>
+        <%= field_error(@room, :name) %>
+      </div>
+    </div>
+
+    <div class="room-form-row room-form-row-top">
+      <label class="room-form-label" for="room_description">施設詳細<span class="required-mark">*</span></label>
+      <div class="room-form-field">
+        <%= f.text_area :description, placeholder: "施設詳細を入力", rows: 5, class: "room-form-textarea" %>
+        <%= field_error(@room, :description) %>
+      </div>
+    </div>
+
+    <div class="room-form-row">
+      <label class="room-form-label" for="room_price">料金<span class="required-mark">*</span></label>
+      <div class="room-form-field">
+        <%= f.number_field :price, placeholder: "一日あたりの料金を入力", class: "room-form-input" %>
+        <%= field_error(@room, :price) %>
+      </div>
+    </div>
+
+    <div class="room-form-row">
+      <label class="room-form-label" for="room_address">住所<span class="required-mark">*</span></label>
+      <div class="room-form-field">
+        <%= f.text_field :address, placeholder: "住所を入力", class: "room-form-input" %>
+        <%= field_error(@room, :address) %>
+      </div>
+    </div>
+
+    <div class="room-form-row">
+      <label class="room-form-label" for="room_image">施設画像</label>
+      <div class="room-form-field">
+        <label class="room-file-btn">
+          画像アップロード
+          <%= f.file_field :image, style: "display: none;" %>
+        </label>
+      </div>
+    </div>
+
+    <div class="room-form-actions">
+      <%= f.submit "保存", class: "room-submit-btn" %>
+      <%= link_to "キャンセル", rooms_path, class: "room-cancel-btn" %>
+    </div>
+  <% end %>
+</div>

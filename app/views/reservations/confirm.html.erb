@@ -1,0 +1,43 @@
+<div class="confirm-container">
+  <div class="confirm-card">
+    <h2 class="confirm-title">予約内容の確認</h2>
+
+    <div class="confirm-row">
+      <div class="confirm-label">チェックイン</div>
+      <div class="confirm-value"><%= @reservation.checkin_at.strftime("%Y/%m/%d") %></div>
+    </div>
+
+    <div class="confirm-row">
+      <div class="confirm-label">チェックアウト</div>
+      <div class="confirm-value"><%= @reservation.checkout_at.strftime("%Y/%m/%d") %></div>
+    </div>
+
+    <div class="confirm-row">
+      <div class="confirm-label">日数</div>
+      <div class="confirm-value"><%= @reservation.stay_days %>日</div>
+    </div>
+
+    <div class="confirm-row">
+      <div class="confirm-label">人数</div>
+      <div class="confirm-value"><%= @reservation.guest_count %>人</div>
+    </div>
+
+    <div class="confirm-row">
+      <div class="confirm-label">お支払い金額</div>
+      <div class="confirm-value confirm-price"><%= @reservation.total_price.to_fs(:delimited) %>円</div>
+    </div>
+
+    <p class="confirm-note">上記内容で正しければ「予約を確定」ボタンを押してください。</p>
+
+    <%= form_with model: [@room, @reservation], url: room_reservations_path(@room), method: :post, local: true do |f| %>
+      <%= f.hidden_field :checkin_at %>
+      <%= f.hidden_field :checkout_at %>
+      <%= f.hidden_field :guest_count %>
+
+      <div class="confirm-actions">
+        <%= f.submit "予約を確定", class: "confirm-submit-btn" %>
+        <%= f.submit "キャンセル", name: :back, class: "confirm-cancel-btn" %>
+      </div>
+    <% end %>
+  </div>
+</div>

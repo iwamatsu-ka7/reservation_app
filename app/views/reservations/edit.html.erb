@@ -1,0 +1,69 @@
+<div class="rebook-container">
+  <h2 class="rebook-title">再予約する</h2>
+
+  <div class="rebook-image-wrap">
+    <% if @room.respond_to?(:image) && @room.image.attached? %>
+      <%= image_tag @room.image, class: "rebook-image" %>
+    <% else %>
+      <%= image_tag "default_room.png", class: "rebook-image" %>
+    <% end %>
+  </div>
+
+  <div class="rebook-room-header">
+    <div>
+      <h3 class="rebook-room-name"><%= @room.name %></h3>
+      <p class="rebook-room-address"><%= @room.address %></p>
+      <p class="rebook-room-stars">★★★★★</p>
+    </div>
+    <div class="rebook-room-price">¥<%= @room.price.to_fs(:delimited) %>~</div>
+  </div>
+
+  <p class="rebook-room-description"><%= @room.description %></p>
+
+  <%= form_with model: [@room, @reservation], url: room_reservation_path(@room, @reservation), method: :patch, local: true, class: "rebook-form" do |f| %>
+
+    <div class="rebook-field">
+      <label class="rebook-label">チェックイン<span class="required-mark">*</span></label>
+      <%= f.text_field :checkin_at, value: @reservation.checkin_at&.strftime("%Y-%m-%d"), class: "rebook-input booking-date-picker", readonly: true %>
+    <%= field_error(@reservation, :checkin_at) %>
+    </div>
+
+    <div class="rebook-field">
+      <label class="rebook-label">チェックアウト<span class="required-mark">*</span></label>
+      <%= f.text_field :checkout_at, value: @reservation.checkout_at&.strftime("%Y-%m-%d"), class: "rebook-input booking-date-picker", readonly: true %>
+    <%= field_error(@reservation, :checkout_at) %>
+    </div>
+
+    <div class="rebook-field">
+      <label class="rebook-label">人数<span class="required-mark">*</span></label>
+      <div class="booking-guest-wrap">
+        <%= f.number_field :guest_count, min: 1, class: "rebook-input booking-guest-input" %>
+        <span class="booking-guest-unit">人</span>
+      </div>
+      <%= field_error(@reservation, :guest_count) %>
+    </div>
+
+    <div class="rebook-actions">
+      <%= f.submit "再予約する", class: "rebook-submit-btn" %>
+      <%= link_to "キャンセル", reservations_path, class: "rebook-cancel-btn" %>
+    </div>
+  <% end %>
+</div>
+
+<script>
+  function initFlatpickr() {
+    if (typeof flatpickr !== "undefined") {
+      flatpickr(".booking-date-picker", {
+        dateFormat: "Y-m-d",
+        altInput: true,
+        altFormat: "Y/m/d",
+        minDate: "today"
+      });
+    } else {
+      setTimeout(initFlatpickr, 100);
+    }
+  }
+
+  document.addEventListener("turbo:load", initFlatpickr);
+  initFlatpickr();
+</script>

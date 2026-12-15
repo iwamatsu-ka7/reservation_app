@@ -1,0 +1,42 @@
+<!-- 上部の検索バー -->
+<div class="sub-search-bar">
+  <%= form_with url: search_rooms_path, method: :get, local: true, class: "sub-search-form" do |f| %>
+    <%= f.text_field :area, value: params[:area], placeholder: "📍 エリア名を入力", class: "sub-search-input" %>
+    <%= f.text_field :keyword, value: params[:keyword], placeholder: "🔍 キーワード名を入力", class: "sub-search-input" %>
+    <%= f.submit "検索", class: "sub-search-btn" %>
+  <% end %>
+</div>
+
+<div class="search-container">
+  <p class="search-count-text"><strong><%= @rooms.count %></strong> 件が見つかりました。</p>
+
+  <% if @rooms.any? %>
+    <div class="search-grid">
+      <% @rooms.each do |room| %>
+        <div class="search-card">
+          <div class="search-card-img-wrap">
+            <% if room.respond_to?(:image) && room.image.attached? %>
+              <%= image_tag room.image, class: "search-card-img" %>
+            <% else %>
+              <%= image_tag "default_room.png", class: "search-card-img" %>
+            <% end %>
+          </div>
+
+          <div class="search-card-body">
+            <h3 class="search-card-name"><%= room.name %></h3>
+            <p class="search-card-address"><%= room.address %></p>
+            <p class="search-card-stars">★★★★★</p>
+            <p class="search-card-desc"><%= room.description %></p>
+
+            <div class="search-card-footer">
+              <div class="search-card-price">¥<%= room.price.to_fs(:delimited) %>~</div>
+              <%= link_to "詳細はこちら", room_path(room), class: "search-detail-btn" %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="list-empty-text">条件に一致する施設が見つかりませんでした。</p>
+  <% end %>
+</div>

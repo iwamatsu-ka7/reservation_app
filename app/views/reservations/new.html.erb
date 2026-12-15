@@ -1,0 +1,33 @@
+<h2><%= @room.name %> の予約</h2>
+
+<%= form_with(model: [@room, @reservation]) do |f| %>
+  <% if @reservation.errors.any? %>
+    <div style="color: red;">
+      <ul>
+        <% @reservation.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :checkin_at, "チェックイン日" %>
+    <%= f.date_field :checkin_at %>
+  </div>
+
+  <div>
+    <%= f.label :checkout_at, "チェックアウト日" %>
+    <%= f.date_field :checkout_at %>
+  </div>
+
+  <div>
+    <%= f.label :guest_count, "宿泊人数" %>
+    <%= f.number_field :guest_count, min: 1 %>
+  </div>
+
+  <div>
+    <%= f.submit "予約を確定する" %>
+  </div>
+<% end %>
+

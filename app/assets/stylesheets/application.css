@@ -1,15 +1,1704 @@
-/*
- * This is a manifest file that'll be compiled into application.css, which will include all the files
- * listed below.
- *
- * Any CSS (and SCSS, if configured) file within this directory, lib/assets/stylesheets, or any plugin's
- * vendor/assets/stylesheets directory can be referenced here using a relative path.
- *
- * You're free to add application-wide styles to this file and they'll appear at the bottom of the
- * compiled file so the styles you add here take precedence over styles defined in any other CSS
- * files in this directory. Styles in this file should be added after the last require_* statement.
- * It is generally better to create a new file per style scope.
- *
- *= require_tree .
- *= require_self
- */
+.flash {
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 4px;
+}
+.flash-notice {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+.flash-alert {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* ===== 全体レイアウト（フッターを最下部に配置） ===== */
+* {
+  box-sizing: border-box;
+}
+
+body.layout-body {
+  margin: 0;
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  color: #333333;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main.layout-main {
+  flex: 1;
+}
+
+/* ===== ヘッダー ===== */
+.header {
+  background-color: #1E213A;
+  color: #FFFFFF;
+  height: 70px;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 100;
+}
+
+.header-inner {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-logo {
+  color: #FFFFFF;
+  font-size: 22px;
+  font-weight: bold;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* ログイン前のリンク・ボタン */
+.header-login-link {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.header-login-link:hover {
+  opacity: 0.8;
+}
+
+.header-signup-btn {
+  background-color: #FF7A59;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 10px 20px;
+  border-radius: 4px;
+}
+
+.header-signup-btn:hover {
+  opacity: 0.9;
+}
+
+/* ログイン後のドロップダウンメニュー */
+.user-dropdown {
+  position: relative;
+}
+
+.user-dropdown-toggle {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* デフォルトの三角矢印を消す */
+.user-dropdown-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.user-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #E0E0E0;
+}
+
+.user-avatar-placeholder {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #E0E0E0;
+  color: #888888;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.user-name {
+  font-size: 14px;
+  color: #FFFFFF;
+}
+
+.dropdown-arrow {
+  font-size: 12px;
+  color: #FFFFFF;
+}
+
+/* 開いたときの白いメニューボックス */
+.dropdown-menu {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  width: 180px;
+  background-color: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  list-style: none;
+  padding: 8px 0;
+  margin: 0;
+  z-index: 200;
+}
+
+.dropdown-menu li a {
+  display: block;
+  padding: 10px 16px;
+  color: #333333;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.dropdown-menu li a:hover {
+  background-color: #F5F5F5;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background-color: #EEEEEE;
+  margin: 6px 0;
+}
+
+/* ===== フラッシュメッセージ ===== */
+.flash {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #1E213A;
+  color: #FFFFFF;
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  white-space: nowrap;
+}
+
+.flash-notice {
+  background-color: #1E213A;
+  color: #FFFFFF;
+}
+
+.flash-alert {
+  background-color: #D9534F;
+  color: #FFFFFF;
+}
+
+/* ===== フッター ===== */
+.footer {
+  background-color: #1E213A;
+  color: #FFFFFF;
+  padding: 40px 80px;
+  margin-top: 60px;
+}
+
+.footer-logo {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.footer-copyright {
+  font-size: 12px;
+  color: #CCCCCC;
+  margin: 0;
+}
+
+/* ===== トップページ：メインビジュアル ===== */
+.hero-section {
+  width: 100%;
+  height: 560px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #FFFFFF;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 720px;
+  padding: 0 20px;
+}
+
+.hero-title {
+  font-size: 42px;
+  font-weight: bold;
+  line-height: 1.4;
+  margin: 0 0 32px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.hero-search-box {
+  background-color: rgba(255, 255, 255, 0.25);
+  padding: 20px;
+  border-radius: 6px;
+}
+
+.hero-search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hero-search-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  background-color: #FFFFFF;
+  color: #333333;
+}
+
+.hero-search-btn {
+  width: 100%;
+  height: 44px;
+  background-color: #FF7A59;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.hero-search-btn:hover {
+  opacity: 0.9;
+}
+
+/* ===== トップページ：おすすめのエリア ===== */
+.area-section {
+  padding: 60px 20px 20px;
+}
+
+.area-container {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.area-heading {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0 0 12px;
+  color: #333333;
+}
+
+.area-heading-line {
+  width: 60px;
+  height: 3px;
+  background-color: #FF7A59;
+  margin-bottom: 32px;
+}
+
+.area-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.area-card {
+  position: relative;
+  display: block;
+  height: 320px;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.area-card:hover .area-card-img {
+  transform: scale(1.05);
+}
+
+.area-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.area-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  color: #FFFFFF;
+}
+
+.area-name-ja {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 0 0 4px;
+}
+
+.area-name-en {
+  font-size: 13px;
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* ===== 認証画面（ログイン・新規登録） ===== */
+.auth-wrapper {
+  background-color: #E6E9ED;
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.auth-card {
+  background-color: #FFFFFF;
+  width: 100%;
+  max-width: 480px;
+  padding: 48px 40px;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.auth-title {
+  text-align: center;
+  font-size: 22px;
+  font-weight: normal;
+  color: #333333;
+  margin: 0 0 32px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-label {
+  font-size: 13px;
+  color: #333333;
+}
+
+.auth-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #D1D8E0;
+  border-radius: 4px;
+  background-color: #EBF2FA;
+  font-size: 14px;
+  color: #333333;
+}
+
+.auth-input:focus {
+  outline: none;
+  border-color: #FF7A59;
+  background-color: #FFFFFF;
+}
+
+.auth-actions {
+  margin-top: 8px;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  height: 48px;
+  background-color: #FF7A59;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.auth-submit-btn:hover {
+  opacity: 0.9;
+}
+
+.auth-sub-actions {
+  margin-top: 16px;
+}
+
+.auth-outline-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  background-color: #FFFFFF;
+  color: #666666;
+  border: 1px solid #E0E0E0;
+  border-radius: 6px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.auth-outline-btn:hover {
+  background-color: #F8F9FA;
+}
+
+/* ===== 新規登録画面の追加スタイル ===== */
+.required-mark {
+  color: #FF4D4F;
+  font-weight: bold;
+  margin-left: 2px;
+}
+
+.auth-input-white {
+  background-color: #FFFFFF;
+}
+
+.auth-input-white::placeholder {
+  color: #BBBBBB;
+}
+
+/* ===== 設定画面（アカウント・プロフィール共通） ===== */
+.settings-container {
+  max-width: 1040px;
+  margin: 48px auto;
+  padding: 0 24px;
+}
+
+.settings-page-title {
+  font-size: 24px;
+  font-weight: normal;
+  color: #333333;
+  margin: 0 0 28px;
+}
+
+.settings-body {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+}
+
+/* 左サイドメニュー */
+.settings-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  border: 1px solid #E5E5E5;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+}
+
+.settings-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.settings-nav-list li + li {
+  border-top: 1px solid #E5E5E5;
+}
+
+.settings-nav-link {
+  display: block;
+  padding: 16px 20px;
+  font-size: 14px;
+  color: #333333;
+  text-decoration: none;
+}
+
+.settings-nav-link:hover {
+  background-color: #FAFAFA;
+}
+
+.settings-nav-link.active {
+  color: #FF7A59;
+  font-weight: bold;
+}
+
+/* 右メインコンテンツ */
+.settings-main {
+  flex: 1;
+}
+
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #E5E5E5;
+}
+
+.settings-section-title {
+  font-size: 20px;
+  font-weight: normal;
+  margin: 0;
+  color: #333333;
+}
+
+.settings-edit-link {
+  color: #1A73E8;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.settings-edit-link:hover {
+  text-decoration: underline;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.settings-label {
+  width: 220px;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: bold;
+  color: #333333;
+}
+
+.settings-sub-label {
+  font-size: 11px;
+  font-weight: normal;
+  color: #888888;
+}
+
+.settings-value {
+  flex: 1;
+  font-size: 14px;
+  color: #333333;
+}
+
+/* アバター画像（大） */
+.profile-avatar-large {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-avatar-placeholder-large {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: #E0E0E0;
+  color: #888888;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+}
+
+.settings-avatar-edit {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.file-upload-btn {
+  display: inline-block;
+  padding: 10px 24px;
+  border: 1px solid #D9D9D9;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  font-size: 13px;
+  color: #333333;
+  cursor: pointer;
+}
+
+.file-upload-btn:hover {
+  background-color: #F8F8F8;
+}
+
+/* 編集フォームの入力欄・ボタン */
+.settings-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #D9D9D9;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.settings-input-blue {
+  background-color: #EBF2FA;
+}
+
+.settings-textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #D9D9D9;
+  border-radius: 4px;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.settings-cancel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 28px;
+  border: 1px solid #E0E0E0;
+  border-radius: 6px;
+  background-color: #FFFFFF;
+  color: #666666;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.settings-save-btn {
+  height: 44px;
+  padding: 0 32px;
+  border: none;
+  border-radius: 6px;
+  background-color: #FF7A59;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.settings-save-btn:hover {
+  opacity: 0.9;
+}
+
+/* ===== 施設新規登録・編集フォーム ===== */
+.room-form-container {
+  max-width: 720px;
+  margin: 48px auto;
+  padding: 0 24px;
+}
+
+.room-form-title {
+  font-size: 22px;
+  font-weight: normal;
+  color: #333333;
+  margin: 0 0 32px;
+}
+
+.room-error-box {
+  background-color: #FFF2F0;
+  border: 1px solid #FFCCC7;
+  color: #CF1322;
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+.room-error-box ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.room-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.room-form-row {
+  display: flex;
+  align-items: center;
+}
+
+.room-form-row-top {
+  align-items: flex-start;
+}
+
+.room-form-row-top .room-form-label {
+  padding-top: 10px;
+}
+
+.room-form-label {
+  width: 240px;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: bold;
+  color: #333333;
+}
+
+.room-form-field {
+  flex: 1;
+}
+
+.room-form-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #D9D9D9;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #333333;
+}
+
+.room-form-input::placeholder,
+.room-form-textarea::placeholder {
+  color: #BBBBBB;
+}
+
+.room-form-textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #D9D9D9;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #333333;
+  resize: vertical;
+}
+
+.room-file-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 42px;
+  border: 1px solid #D9D9D9;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  font-size: 13px;
+  color: #333333;
+  cursor: pointer;
+}
+
+.room-file-btn:hover {
+  background-color: #F8F9FA;
+}
+
+.room-form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.room-submit-btn {
+  width: 100%;
+  height: 48px;
+  background-color: #FF7A59;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.room-submit-btn:hover {
+  opacity: 0.9;
+}
+
+.room-cancel-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  background-color: #FFFFFF;
+  color: #666666;
+  border: 1px solid #E0E0E0;
+  border-radius: 6px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.room-cancel-btn:hover {
+  background-color: #F8F9FA;
+}
+
+/* ===== 上部サブ検索バー（施設詳細・一覧共通） ===== */
+.sub-search-bar {
+  background-color: #E6E9ED;
+  padding: 16px 24px;
+}
+
+.sub-search-form {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  gap: 12px;
+}
+
+.sub-search-input {
+  flex: 1;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid #D1D8E0;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  font-size: 13px;
+}
+
+.sub-search-btn {
+  height: 40px;
+  padding: 0 24px;
+  background-color: #E0E0E0;
+  color: #333333;
+  border: 1px solid #CCCCCC;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sub-search-btn:hover {
+  background-color: #D5D5D5;
+}
+
+/* ===== 5枚目：施設詳細＋予約フォーム ===== */
+.room-show-container {
+  max-width: 1040px;
+  margin: 32px auto;
+  padding: 0 24px;
+}
+
+.room-show-top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.room-nav-link {
+  color: #1A73E8;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.room-nav-link:hover {
+  text-decoration: underline;
+}
+
+.room-show-main {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.room-show-image-wrap {
+  width: 420px;
+  flex-shrink: 0;
+}
+
+.room-show-image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+.room-show-image-placeholder {
+  width: 100%;
+  height: 300px;
+  background-color: #E0E0E0;
+  color: #888888;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+/* 右側カード（薄いベージュ背景） */
+.room-show-card {
+  flex: 1;
+  background-color: #FFF7F0;
+  padding: 28px;
+  border-radius: 4px;
+}
+
+.room-show-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.room-show-name {
+  font-size: 22px;
+  font-weight: normal;
+  margin: 0 0 6px;
+  color: #333333;
+}
+
+.room-show-address {
+  font-size: 13px;
+  color: #666666;
+  margin: 0 0 4px;
+}
+
+.room-show-stars {
+  font-size: 13px;
+  color: #FFB400;
+  margin: 0;
+}
+
+.room-show-price {
+  font-size: 24px;
+  font-weight: bold;
+  color: #FF7A59;
+}
+
+.room-show-description {
+  font-size: 14px;
+  color: #333333;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+/* 予約入力ボックス */
+.room-booking-box {
+  background-color: #FFFFFF;
+  padding: 20px;
+  border-radius: 4px;
+}
+
+.room-booking-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.booking-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.booking-label {
+  font-size: 12px;
+  color: #333333;
+}
+
+.booking-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #D9D9D9;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.booking-submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 46px;
+  background-color: #FF7A59;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.booking-submit-btn:hover {
+  opacity: 0.9;
+}
+
+/* ===== 予約入力ボックスの微調整（日付文字色＆人数欄の「人」） ===== */
+.booking-input {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #E0E0E0;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #888888;
+  background-color: #FFFFFF;
+}
+
+.booking-input:focus {
+  outline: none;
+  border-color: #FF7A59;
+  color: #333333;
+}
+
+.booking-date-input::-webkit-calendar-picker-indicator {
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+.booking-guest-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.booking-guest-input {
+  padding-right: 32px;
+}
+
+.booking-guest-input::placeholder {
+  color: #999999;
+}
+
+/* 数値入力の上下矢印を隠してスッキリさせる */
+.booking-guest-input::-webkit-outer-spin-button,
+.booking-guest-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.booking-guest-unit {
+  position: absolute;
+  right: 12px;
+  font-size: 14px;
+  color: #999999;
+  pointer-events: none;
+}
+
+/* ===== Flatpickr カレンダー入力欄のスタイル ===== */
+.booking-date-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.booking-date-wrap .booking-input {
+  width: 100%;
+  padding-right: 32px;
+  cursor: pointer;
+}
+
+.booking-date-wrap .booking-input::placeholder {
+  color: #999999;
+  letter-spacing: 1px;
+}
+
+.booking-calendar-icon {
+  position: absolute;
+  right: 10px;
+  font-size: 14px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ===== 3枚目：予約内容の確認画面 ===== */
+.confirm-container {
+  max-width: 600px;
+  margin: 48px auto;
+  padding: 0 24px;
+}
+
+.confirm-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  border-radius: 6px;
+  padding: 40px;
+}
+
+.confirm-title {
+  font-size: 22px;
+  font-weight: normal;
+  color: #333333;
+  margin: 0 0 28px;
+}
+
+.confirm-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid #EEEEEE;
+}
+
+.confirm-label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #333333;
+}
+
+.confirm-value {
+  font-size: 14px;
+  color: #333333;
+}
+
+.confirm-price {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.confirm-note {
+  font-size: 13px;
+  color: #666666;
+  margin: 24px 0;
+}
+
+.confirm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.confirm-submit-btn {
+  width: 100%;
+  height: 48px;
+  background-color: #FF7A59;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.confirm-submit-btn:hover {
+  opacity: 0.9;
+}
+
+.confirm-cancel-btn {
+  width: 100%;
+  height: 48px;
+  background-color: #FFFFFF;
+  color: #666666;
+  border: 1px solid #E0E0E0;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.confirm-cancel-btn:hover {
+  background-color: #F8F9FA;
+}
+
+/* ===== 一覧テーブル共通（予約済み一覧・登録済み一覧） ===== */
+.list-container {
+  max-width: 1120px;
+  margin: 48px auto;
+  padding: 0 24px;
+}
+
+.list-page-title {
+  font-size: 22px;
+  font-weight: normal;
+  color: #333333;
+  margin: 0 0 28px;
+}
+
+.list-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  color: #333333;
+}
+
+.list-table th {
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid #333333;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.list-table td {
+  padding: 16px;
+  border-bottom: 1px solid #E5E5E5;
+  vertical-align: middle;
+}
+
+.list-thumb {
+  width: 100px;
+  height: 64px;
+  object-fit: cover;
+  display: block;
+}
+
+.list-room-link {
+  color: #1A73E8;
+  text-decoration: none;
+}
+
+.list-room-link:hover {
+  text-decoration: underline;
+}
+
+.list-desc-cell {
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.list-action-cell {
+  position: relative;
+  text-align: right;
+  width: 48px;
+}
+
+/* 三点リーダーのドロップダウン */
+.row-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.row-dropdown-toggle {
+  list-style: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: 18px;
+  color: #666666;
+  user-select: none;
+}
+
+.row-dropdown-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.row-dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: 32px;
+  width: 140px;
+  background-color: #FFFFFF;
+  border: 1px solid #E5E5E5;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  list-style: none;
+  padding: 6px 0;
+  margin: 0;
+  z-index: 100;
+  text-align: left;
+}
+
+.row-dropdown-menu li a {
+  display: block;
+  padding: 10px 16px;
+  color: #333333;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.row-dropdown-menu li a:hover {
+  background-color: #F5F5F5;
+}
+
+.row-dropdown-menu li a.row-delete-link {
+  color: #FF4D4F;
+}
+
+.list-empty-text {
+  font-size: 14px;
+  color: #666666;
+}
+
+/* ===== 2枚目：再予約する画面 ===== */
+.rebook-container {
+  max-width: 520px;
+  margin: 48px auto;
+  padding: 0 24px;
+}
+
+.rebook-title {
+  font-size: 22px;
+  font-weight: normal;
+  color: #333333;
+  margin: 0 0 24px;
+}
+
+.rebook-image-wrap {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.rebook-image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+.rebook-room-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.rebook-room-name {
+  font-size: 16px;
+  color: #333333;
+  margin-bottom: 4px;
+}
+
+.rebook-room-address {
+  font-size: 12px;
+  color: #888888;
+  margin-bottom: 4px;
+}
+
+.rebook-room-stars {
+  font-size: 13px;
+  color: #FFB400;
+}
+
+.rebook-room-price {
+  font-size: 20px;
+  font-weight: bold;
+  color: #FF7A59;
+}
+
+.rebook-room-desc {
+  font-size: 13px;
+  color: #333333;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+.rebook-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.rebook-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rebook-label {
+  font-size: 12px;
+  font-weight: bold;
+  color: #333333;
+}
+
+.rebook-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #D9D9D9;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #333333;
+}
+
+.rebook-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.rebook-submit-btn {
+  width: 100%;
+  height: 46px;
+  background-color: #FF7A59;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.rebook-submit-btn:hover {
+  opacity: 0.9;
+}
+
+.rebook-cancel-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 46px;
+  background-color: #FFFFFF;
+  color: #666666;
+  border: 1px solid #E0E0E0;
+  border-radius: 6px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.rebook-cancel-btn:hover {
+  background-color: #F8F9FA;
+}
+
+/* ===== 削除確認モーダル ===== */
+.row-delete-btn {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 10px 16px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.row-delete-btn:hover {
+  background-color: #F5F5F5;
+}
+
+.delete-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+}
+
+.delete-modal-box {
+  background-color: #FFFFFF;
+  width: 100%;
+  max-width: 480px;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.delete-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #E5E5E5;
+}
+
+.delete-modal-title {
+  font-size: 16px;
+  font-weight: bold;
+  margin: 0;
+  color: #333333;
+}
+
+.delete-modal-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #888888;
+  cursor: pointer;
+}
+
+.delete-modal-body {
+  padding: 20px;
+}
+
+.delete-modal-item {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.delete-modal-thumb {
+  width: 110px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.delete-modal-info {
+  flex: 1;
+}
+
+.delete-modal-name {
+  font-size: 15px;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 4px;
+}
+
+.delete-modal-price {
+  font-size: 14px;
+  font-weight: bold;
+  color: #FF7A59;
+  margin-bottom: 6px;
+}
+
+.delete-modal-details {
+  font-size: 12px;
+  color: #666666;
+  line-height: 1.5;
+}
+
+.delete-modal-warning {
+  font-size: 13px;
+  color: #FF4D4F;
+  margin: 0;
+}
+
+.delete-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 20px;
+  background-color: #FAFAFA;
+  border-top: 1px solid #E5E5E5;
+}
+
+.delete-modal-cancel-btn {
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid #D9D9D9;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  color: #666666;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.delete-modal-submit-btn {
+  height: 40px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 4px;
+  background-color: #FF4D4F;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.delete-modal-submit-btn:hover {
+  opacity: 0.9;
+}
+
+/* ===== 検索結果一覧画面（3列カードグリッド） ===== */
+.search-container {
+  max-width: 1080px;
+  margin: 40px auto;
+  padding: 0 24px;
+}
+
+.search-count-text {
+  font-size: 16px;
+  color: #333333;
+  margin: 0 0 28px;
+}
+
+.search-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.search-card {
+  background-color: #FFF7F0;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.search-card-img-wrap {
+  width: 100%;
+  height: 200px;
+}
+
+.search-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.search-card-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.search-card-name {
+  font-size: 18px;
+  font-weight: normal;
+  color: #333333;
+  margin: 0 0 4px;
+}
+
+.search-card-address {
+  font-size: 12px;
+  color: #888888;
+  margin: 0 0 4px;
+}
+
+.search-card-stars {
+  font-size: 13px;
+  color: #FFB400;
+  margin: 0 0 12px;
+}
+
+.search-card-desc {
+  font-size: 13px;
+  color: #333333;
+  line-height: 1.6;
+  margin: 0 0 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+
+.search-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.search-card-price {
+  font-size: 20px;
+  font-weight: bold;
+  color: #FF7A59;
+}
+
+.search-detail-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 20px;
+  background-color: #FF7A59;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+  border-radius: 6px;
+}
+
+.search-detail-btn:hover {
+  opacity: 0.9;
+}
+
+/* ===== 項目ごとの個別エラーメッセージ ===== */
+.field-error-text {
+  color: #FF4D4F;
+  font-size: 12px;
+  margin: 6px 0 0;
+}

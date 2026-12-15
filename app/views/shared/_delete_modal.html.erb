@@ -1,0 +1,55 @@
+<div id="delete-confirm-modal" class="delete-modal-overlay" style="display: none;">
+  <div class="delete-modal-box">
+    <div class="delete-modal-header">
+      <h3 id="delete-modal-title" class="delete-modal-title">以下の内容で削除しますか？</h3>
+      <button type="button" class="delete-modal-close" onclick="closeDeleteModal()">×</button>
+    </div>
+
+    <div class="delete-modal-body">
+      <div class="delete-modal-item">
+        <img id="delete-modal-img" src="" alt="" class="delete-modal-thumb">
+        <div class="delete-modal-info">
+          <div id="delete-modal-name" class="delete-modal-name"></div>
+          <div id="delete-modal-price" class="delete-modal-price"></div>
+          <div id="delete-modal-details" class="delete-modal-details"></div>
+        </div>
+      </div>
+      <p class="delete-modal-warning">削除すると元に戻すことはできません。</p>
+    </div>
+
+    <div class="delete-modal-footer">
+      <button type="button" class="delete-modal-cancel-btn" onclick="closeDeleteModal()">キャンセル</button>
+      <%= form_with url: "", method: :delete, id: "delete-modal-form", local: true do %>
+        <button type="submit" class="delete-modal-submit-btn">削除する</button>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openDeleteModal(btn) {
+    document.getElementById("delete-modal-form").action = btn.dataset.url;
+    document.getElementById("delete-modal-img").src = btn.dataset.image;
+    document.getElementById("delete-modal-name").textContent = btn.dataset.name;
+    document.getElementById("delete-modal-price").textContent = btn.dataset.price;
+
+    const detailsEl = document.getElementById("delete-modal-details");
+    const titleEl = document.getElementById("delete-modal-title");
+
+    if (btn.dataset.type === "reservation") {
+      titleEl.textContent = "以下の予約を削除しますか？";
+      detailsEl.innerHTML = `チェックイン：${btn.dataset.checkin}<br>チェックアウト：${btn.dataset.checkout}<br>人数：${btn.dataset.guests}人`;
+      detailsEl.style.display = "block";
+    } else {
+      titleEl.textContent = "以下の施設を削除しますか？";
+      detailsEl.innerHTML = "";
+      detailsEl.style.display = "none";
+    }
+
+    document.getElementById("delete-confirm-modal").style.display = "flex";
+  }
+
+  function closeDeleteModal() {
+    document.getElementById("delete-confirm-modal").style.display = "none";
+  }
+</script>

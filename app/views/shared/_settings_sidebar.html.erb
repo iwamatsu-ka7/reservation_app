@@ -1,0 +1,10 @@
+<aside class="settings-sidebar">
+  <ul class="settings-nav-list">
+    <li>
+      <%= link_to "アカウント", users_account_path, class: "settings-nav-link #{request.path.include?('account') || request.path.include?('users/edit') ? 'active' : ''}" %>
+    </li>
+    <li>
+      <%= link_to "プロフィール", users_profile_path, class: "settings-nav-link #{request.path.include?('profile') ? 'active' : ''}" %>
+    </li>
+  </ul>
+</aside>
